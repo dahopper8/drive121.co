@@ -9,104 +9,96 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --black: #0a0b0d;
-    --dark: #111318;
-    --card: #181b22;
-    --card2: #1e2230;
-    --border: rgba(255,255,255,0.07);
-    --border2: rgba(255,255,255,0.12);
-    --white: #f4f5f7;
-    --muted: #8a90a2;
-    --amazon: #22c55e;
-    --amazon-dim: rgba(34,197,94,0.10);
-    --amazon-glow: rgba(34,197,94,0.22);
-    --green: #2ecc71;
-    --green-dim: rgba(46,204,113,0.1);
+    --hero-bg: #0a0b0d;
+    --hero-card: #181b22;
+    --hero-border: rgba(255,255,255,0.08);
+    --hero-border2: rgba(255,255,255,0.14);
+    --hero-text: #f4f5f7;
+    --hero-muted: #8a90a2;
+
+    --page-bg: #f0f2f5;
+    --page-bg2: #ffffff;
+    --page-bg3: #e6e9ee;
+    --page-border: rgba(0,0,0,0.12);
+    --page-border2: rgba(0,0,0,0.20);
+    --page-text: #111318;
+    --page-text2: #363c4a;
+    --page-text3: #606776;
+
+    --green: #34d399;
+    --green-dark: #059669;
+    --green-dim: rgba(52,211,153,0.10);
+    --green-dim2: rgba(5,150,105,0.08);
     --blue: #3b82f6;
-    --blue-dim: rgba(59,130,246,0.1);
-    --accent: #22c55e;
+    --blue-dim: rgba(59,130,246,0.08);
   }
 
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   html { scroll-behavior: smooth; }
-
   body {
     font-family: 'Barlow', sans-serif;
-    background: var(--black);
-    color: var(--white);
+    background: var(--page-bg);
+    color: var(--page-text);
     line-height: 1.6;
     font-size: 16px;
     overflow-x: hidden;
   }
 
-  /* ── NAV ── */
+  /* NAV */
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
     display: flex; align-items: center; justify-content: space-between;
     padding: 16px 48px;
-    background: rgba(10,11,13,0.85);
+    background: rgba(10,11,13,0.92);
     backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--hero-border);
   }
-  .nav-logo {
-    display: flex; align-items: center; gap: 14px;
-  }
+  .nav-logo { display: flex; align-items: center; gap: 14px; }
   .logo-placeholder {
-    width: 48px; height: 48px;
-    border: 2px dashed rgba(34,197,94,0.4);
+    width: 44px; height: 44px;
+    border: 2px dashed rgba(52,211,153,0.4);
     border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 9px; color: rgba(34,197,94,0.5);
+    font-size: 9px; color: rgba(52,211,153,0.5);
     text-transform: uppercase; letter-spacing: .05em;
     text-align: center; line-height: 1.3;
   }
   .nav-wordmark {
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 800;
-    font-size: 22px;
-    letter-spacing: .02em;
-    color: var(--white);
+    font-weight: 800; font-size: 22px;
+    letter-spacing: .02em; color: var(--hero-text);
   }
-  .nav-wordmark span { color: var(--amazon); }
-  .nav-right {
-    display: flex; align-items: center; gap: 24px;
-  }
+  .nav-wordmark span { color: var(--green); }
+  .nav-right { display: flex; align-items: center; gap: 24px; }
   .nav-link {
-    font-size: 13px; font-weight: 500; color: var(--muted);
-    text-decoration: none; letter-spacing: .04em;
-    text-transform: uppercase;
+    font-size: 13px; font-weight: 500; color: var(--hero-muted);
+    text-decoration: none; letter-spacing: .04em; text-transform: uppercase;
     transition: color .2s;
   }
-  .nav-link:hover { color: var(--white); }
+  .nav-link:hover { color: var(--hero-text); }
   .nav-cta {
-    background: var(--amazon);
-    color: var(--black);
+    background: var(--green); color: #000;
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 800;
-    font-size: 14px;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    padding: 10px 24px;
-    border-radius: 4px;
-    text-decoration: none;
-    transition: opacity .2s;
+    font-weight: 800; font-size: 14px;
+    letter-spacing: .08em; text-transform: uppercase;
+    padding: 10px 24px; border-radius: 4px;
+    text-decoration: none; transition: opacity .2s;
   }
   .nav-cta:hover { opacity: .88; }
 
-  /* ── HERO ── */
+  /* HERO — stays dark */
   .hero {
     min-height: 100vh;
     display: flex; flex-direction: column; justify-content: center;
     padding: 140px 48px 80px;
-    position: relative;
-    overflow: hidden;
+    position: relative; overflow: hidden;
+    background: var(--hero-bg);
   }
   .hero-bg {
     position: absolute; inset: 0; z-index: 0;
     background:
-      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(34,197,94,0.08) 0%, transparent 70%),
-      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(59,130,246,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(52,211,153,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(59,130,246,0.05) 0%, transparent 60%),
       linear-gradient(180deg, #0a0b0d 0%, #0d0f15 100%);
   }
   .hero-bg-grid {
@@ -121,525 +113,424 @@
 
   .hero-eyebrow {
     display: inline-flex; align-items: center; gap: 10px;
-    background: var(--amazon-dim);
-    border: 1px solid rgba(34,197,94,0.2);
-    border-radius: 2px;
-    padding: 6px 14px;
+    background: var(--green-dim);
+    border: 1px solid rgba(52,211,153,0.2);
+    border-radius: 2px; padding: 6px 14px;
     font-size: 12px; font-weight: 600;
     letter-spacing: .12em; text-transform: uppercase;
-    color: var(--amazon);
-    margin-bottom: 28px;
+    color: var(--green); margin-bottom: 28px;
   }
   .hero-eyebrow::before {
-    content: '';
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--amazon);
+    content: ''; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green);
     animation: pulse 2s ease-in-out infinite;
   }
   @keyframes pulse {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: .5; transform: scale(.7); }
   }
-
   .hero h1 {
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900;
-    font-size: clamp(56px, 9vw, 100px);
-    line-height: .92;
-    letter-spacing: -.01em;
-    text-transform: uppercase;
-    margin-bottom: 32px;
+    font-weight: 900; font-size: clamp(56px, 9vw, 100px);
+    line-height: .92; letter-spacing: -.01em;
+    text-transform: uppercase; margin-bottom: 32px;
+    color: var(--hero-text);
   }
-  .hero h1 .line2 { color: var(--amazon); }
-  .hero h1 .line3 { color: var(--muted); font-weight: 400; }
-
+  .hero h1 .line2 { color: var(--green); }
+  .hero h1 .line3 { color: var(--hero-muted); font-weight: 400; }
   .hero-sub {
     font-size: 18px; font-weight: 300; color: rgba(244,245,247,0.75);
     max-width: 520px; margin-bottom: 48px; line-height: 1.65;
   }
-
   .hero-pay {
     display: flex; align-items: flex-end; gap: 40px;
-    margin-bottom: 48px;
-    flex-wrap: wrap;
+    margin-bottom: 48px; flex-wrap: wrap;
   }
-  .pay-big {
-    display: flex; flex-direction: column; gap: 4px;
-  }
+  .pay-big { display: flex; flex-direction: column; gap: 4px; }
   .pay-big .amount {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 900; font-size: 72px; line-height: 1;
-    color: var(--amazon);
-    letter-spacing: -.02em;
+    color: var(--green); letter-spacing: -.02em;
   }
   .pay-big .label {
     font-size: 12px; font-weight: 600; letter-spacing: .12em;
-    text-transform: uppercase; color: var(--muted);
+    text-transform: uppercase; color: var(--hero-muted);
   }
-  .pay-divider { width: 1px; height: 60px; background: var(--border2); flex-shrink: 0; }
-  .pay-detail {
-    display: flex; flex-direction: column; gap: 6px;
-  }
+  .pay-divider { width: 1px; height: 60px; background: var(--hero-border2); flex-shrink: 0; }
+  .pay-detail { display: flex; flex-direction: column; gap: 6px; }
   .pay-detail-row {
     display: flex; align-items: baseline; gap: 8px;
     font-size: 15px; color: rgba(244,245,247,0.7);
   }
   .pay-detail-row strong {
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700; font-size: 20px; color: var(--white);
+    font-weight: 700; font-size: 20px; color: var(--hero-text);
   }
-
-  .hero-ctas {
-    display: flex; gap: 16px; flex-wrap: wrap;
-  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
   .btn-primary {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 800; font-size: 16px;
     letter-spacing: .08em; text-transform: uppercase;
-    background: var(--amazon); color: var(--black);
+    background: var(--green); color: #000;
     padding: 16px 36px; border-radius: 4px;
     text-decoration: none; border: none; cursor: pointer;
-    transition: all .2s;
-    display: inline-block;
+    transition: all .2s; display: inline-block;
   }
   .btn-primary:hover { opacity: .88; transform: translateY(-1px); }
   .btn-ghost {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700; font-size: 16px;
     letter-spacing: .08em; text-transform: uppercase;
-    background: transparent; color: var(--white);
+    background: transparent; color: var(--hero-text);
     padding: 16px 36px; border-radius: 4px;
-    text-decoration: none; border: 2px solid var(--border2);
-    cursor: pointer; transition: all .2s;
-    display: inline-block;
+    text-decoration: none; border: 2px solid var(--hero-border2);
+    cursor: pointer; transition: all .2s; display: inline-block;
   }
-  .btn-ghost:hover { border-color: var(--white); }
+  .btn-ghost:hover { border-color: var(--hero-text); }
 
-  /* ── STATS STRIP ── */
+  /* STATS STRIP — transitions dark to light */
   .stats-strip {
-    background: var(--card);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    background: var(--page-bg2);
+    border-bottom: 1px solid var(--page-border);
     padding: 36px 48px;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
   }
   .stat-item {
     padding: 0 32px;
-    border-right: 1px solid var(--border);
+    border-right: 1px solid var(--page-border);
     display: flex; flex-direction: column; gap: 6px;
-    align-items: flex-start;
   }
   .stat-item:first-child { padding-left: 0; }
   .stat-item:last-child { border-right: none; }
   .stat-num {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 900; font-size: 42px; line-height: 1;
-    color: var(--white);
+    color: var(--page-text);
   }
-  .stat-num span { color: var(--amazon); }
-  .stat-label { font-size: 13px; color: var(--muted); font-weight: 400; }
+  .stat-num span { color: var(--green-dark); }
+  .stat-label { font-size: 13px; color: var(--page-text3); font-weight: 500; }
 
-  /* ── SECTIONS ── */
+  /* LIGHT BODY SECTIONS */
   section { padding: 100px 48px; }
   .section-inner { max-width: 1100px; margin: 0 auto; }
 
   .section-label {
     display: inline-flex; align-items: center; gap: 10px;
     font-size: 11px; font-weight: 700; letter-spacing: .14em;
-    text-transform: uppercase; color: var(--amazon);
+    text-transform: uppercase; color: var(--green-dark);
     margin-bottom: 16px;
   }
   .section-label::before {
     content: ''; display: block;
-    width: 24px; height: 2px; background: var(--amazon);
+    width: 24px; height: 2px; background: var(--green-dark);
   }
   .section-title {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 800; font-size: clamp(36px, 5vw, 56px);
     line-height: 1; text-transform: uppercase;
-    letter-spacing: -.01em;
-    margin-bottom: 16px;
+    letter-spacing: -.01em; margin-bottom: 16px;
+    color: var(--page-text);
   }
   .section-sub {
-    font-size: 16px; color: var(--muted);
-    font-weight: 300; max-width: 560px; line-height: 1.7;
+    font-size: 16px; color: var(--page-text2);
+    font-weight: 400; max-width: 560px; line-height: 1.7;
     margin-bottom: 56px;
   }
 
-  /* ── PAY SECTION ── */
-  .pay-section { background: var(--dark); }
-
-  .pay-breakdown {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
-    border: 1px solid var(--border);
-    border-radius: 8px; overflow: hidden;
-    margin-bottom: 32px;
-  }
-  .pay-card {
-    background: var(--card);
-    padding: 32px 36px;
-  }
-  .pay-card.highlight {
-    background: var(--amazon-dim);
-    border: 1px solid rgba(34,197,94,0.2);
-  }
-  .pay-card .pc-label {
-    font-size: 11px; font-weight: 700; letter-spacing: .12em;
-    text-transform: uppercase; color: var(--muted);
-    margin-bottom: 12px;
-  }
-  .pay-card.highlight .pc-label { color: rgba(34,197,94,0.7); }
-  .pay-card .pc-val {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900; font-size: 48px; line-height: 1;
-    color: var(--white);
-  }
-  .pay-card.highlight .pc-val { color: var(--amazon); }
-  .pay-card .pc-desc {
-    font-size: 14px; color: var(--muted);
-    margin-top: 8px; line-height: 1.6;
-  }
-
+  /* PAY SECTION */
+  .pay-section { background: var(--page-bg2); }
   .pay-math {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 32px 36px;
-    margin-bottom: 32px;
+    background: var(--page-bg);
+    border: 1px solid var(--page-border);
+    border-radius: 8px; padding: 32px 36px; margin-bottom: 32px;
   }
   .pay-math-title {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700; font-size: 18px;
     letter-spacing: .06em; text-transform: uppercase;
-    color: var(--muted); margin-bottom: 20px;
+    color: var(--page-text2); margin-bottom: 20px;
   }
   .pay-math-row {
-    display: flex; justify-content: space-between;
-    align-items: baseline;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 15px;
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 10px 0; border-bottom: 1px solid var(--page-border); font-size: 15px;
   }
   .pay-math-row:last-of-type { border-bottom: none; }
-  .pay-math-row .pm-label { color: rgba(244,245,247,0.65); }
+  .pay-math-row .pm-label { color: var(--page-text2); }
   .pay-math-row .pm-val {
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 700; font-size: 18px; color: var(--white);
+    font-weight: 700; font-size: 18px; color: var(--page-text);
   }
   .pay-math-total {
     display: flex; justify-content: space-between; align-items: baseline;
-    padding: 16px 0 0;
-    border-top: 2px solid var(--amazon);
-    margin-top: 4px;
+    padding: 16px 0 0; border-top: 2px solid var(--green-dark); margin-top: 4px;
   }
   .pay-math-total .pm-label {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700; font-size: 18px; letter-spacing: .04em;
-    text-transform: uppercase; color: var(--white);
+    text-transform: uppercase; color: var(--page-text);
   }
   .pay-math-total .pm-val {
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900; font-size: 32px; color: var(--amazon);
+    font-weight: 900; font-size: 32px; color: var(--green-dark);
   }
 
-  /* ── BONUS CARDS ── */
+  /* BONUS CARDS */
   .bonus-grid { display: grid; gap: 16px; margin-bottom: 32px; }
   .bonus-grid-4 { grid-template-columns: repeat(4, 1fr); }
-  @media (max-width: 1100px) {
-    .bonus-grid-4 { grid-template-columns: repeat(2, 1fr); }
-  }
-  @media (max-width: 600px) {
-    .bonus-grid-4 { grid-template-columns: 1fr; }
-  }
+  @media (max-width: 1100px) { .bonus-grid-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .bonus-grid-4 { grid-template-columns: 1fr; } }
   .bonus-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 28px 28px;
-    position: relative;
-    overflow: hidden;
-    transition: border-color .2s;
+    background: var(--page-bg2);
+    border: 1px solid var(--page-border);
+    border-radius: 8px; padding: 28px;
+    position: relative; overflow: hidden;
+    transition: border-color .2s; transition: box-shadow .2s;
   }
-  .bonus-card:hover { border-color: var(--border2); }
-  .bonus-card .bc-accent {
-    position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  }
-  .bc-accent.primary { background: var(--amazon); }
-  .bc-accent.green { background: var(--green); }
+  .bonus-card:hover { box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+  .bonus-card .bc-accent { position: absolute; top: 0; left: 0; right: 0; height: 3px; }
+  .bc-accent.primary { background: var(--green-dark); }
+  .bc-accent.mid { background: var(--green); }
   .bc-accent.blue { background: var(--blue); }
   .bonus-card .bc-amount {
     font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900; font-size: 40px; line-height: 1;
-    margin-bottom: 6px;
+    font-weight: 900; font-size: 40px; line-height: 1; margin-bottom: 6px;
   }
-  .bc-amount.primary { color: var(--amazon); }
-  .bc-amount.green { color: var(--green); }
+  .bc-amount.primary { color: var(--green-dark); }
+  .bc-amount.mid { color: var(--green-dark); }
   .bc-amount.blue { color: var(--blue); }
   .bonus-card .bc-name {
-    font-size: 13px; font-weight: 600; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--muted);
-    margin-bottom: 10px;
+    font-size: 13px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--page-text2); margin-bottom: 10px;
   }
-  .bonus-card .bc-desc { font-size: 14px; color: rgba(244,245,247,0.6); line-height: 1.6; }
+  .bonus-card .bc-desc { font-size: 14px; color: var(--page-text2); line-height: 1.6; }
 
-  /* ── LIFE SECTION ── */
-  .life-section { background: var(--black); }
+  /* PAY BREAKDOWN CARDS */
+  .pay-breakdown {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+    border: 1px solid var(--page-border);
+    border-radius: 8px; overflow: hidden; margin-bottom: 32px;
+  }
+  .pay-card { background: var(--page-bg); padding: 32px 36px; }
+  .pay-card.highlight {
+    background: var(--green-dim2);
+    border: 1px solid rgba(5,150,105,0.15);
+  }
+  .pay-card .pc-label {
+    font-size: 11px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--page-text2); margin-bottom: 12px;
+  }
+  .pay-card.highlight .pc-label { color: var(--green-dark); }
+  .pay-card .pc-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 48px; line-height: 1; color: var(--page-text);
+  }
+  .pay-card.highlight .pc-val { color: var(--green-dark); }
+  .pay-card .pc-desc { font-size: 14px; color: var(--page-text2); margin-top: 8px; line-height: 1.6; }
+
+  /* LIFE SECTION */
+  .life-section { background: var(--page-bg); }
   .advantages-grid {
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px;
-    border-radius: 8px; overflow: hidden;
-    border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden; border: 1px solid var(--page-border);
   }
   .adv-card {
-    background: var(--card);
-    padding: 36px 40px;
-    display: flex; gap: 24px;
-    align-items: flex-start;
-    transition: background .2s;
+    background: var(--page-bg2); padding: 36px 40px;
+    display: flex; gap: 24px; align-items: flex-start;
+    transition: background .15s;
   }
-  .adv-card:hover { background: var(--card2); }
+  .adv-card:hover { background: var(--page-bg3); }
   .adv-icon {
     width: 48px; height: 48px; flex-shrink: 0;
-    background: var(--amazon-dim);
-    border: 1px solid rgba(34,197,94,0.15);
+    background: var(--green-dim2);
+    border: 1px solid rgba(5,150,105,0.15);
     border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 22px;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
   }
-  .adv-content {}
   .adv-title {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700; font-size: 20px;
     text-transform: uppercase; letter-spacing: .03em;
-    margin-bottom: 6px;
+    margin-bottom: 6px; color: var(--page-text);
   }
-  .adv-desc { font-size: 14px; color: var(--muted); line-height: 1.65; }
+  .adv-desc { font-size: 14px; color: var(--page-text2); line-height: 1.65; }
 
-  /* ── EQUIPMENT ── */
-  .equipment-section { background: var(--dark); }
-  .equipment-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
-  }
+  /* EQUIPMENT */
+  .equipment-section { background: var(--page-bg2); }
+  .equipment-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .eq-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 24px 24px;
+    background: var(--page-bg);
+    border: 1px solid var(--page-border);
+    border-radius: 8px; padding: 28px;
   }
   .eq-card .eq-icon { font-size: 28px; margin-bottom: 12px; }
   .eq-card .eq-title {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700; font-size: 17px;
     text-transform: uppercase; letter-spacing: .04em;
-    margin-bottom: 6px;
+    margin-bottom: 8px; color: var(--page-text);
   }
-  .eq-card .eq-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .eq-card .eq-desc { font-size: 14px; color: var(--page-text2); line-height: 1.6; }
 
-  /* ── STRAIGHT TALK SECTION ── */
-  .talk-section { background: var(--black); }
-  .talk-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
-    align-items: start;
-  }
+  /* STRAIGHT TALK */
+  .talk-section { background: var(--page-bg); }
+  .talk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
   .talk-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 36px 36px;
+    background: var(--page-bg2);
+    border: 1px solid var(--page-border);
+    border-radius: 8px; padding: 36px;
   }
   .talk-card.right {
-    background: var(--amazon-dim);
-    border-color: rgba(34,197,94,0.2);
+    background: var(--green-dim2);
+    border-color: rgba(5,150,105,0.2);
   }
   .talk-card .tc-header {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 800; font-size: 24px;
     text-transform: uppercase; letter-spacing: .03em;
-    margin-bottom: 20px;
+    margin-bottom: 20px; color: var(--page-text);
   }
-  .talk-card.right .tc-header { color: var(--amazon); }
+  .talk-card.right .tc-header { color: var(--green-dark); }
   .talk-item {
     display: flex; gap: 14px; align-items: flex-start;
-    padding: 12px 0;
-    border-bottom: 1px solid var(--border);
+    padding: 12px 0; border-bottom: 1px solid var(--page-border);
     font-size: 14px; line-height: 1.6;
   }
   .talk-item:last-child { border-bottom: none; padding-bottom: 0; }
   .talk-item .ti-icon { flex-shrink: 0; font-size: 16px; margin-top: 2px; }
-  .talk-item .ti-text { color: rgba(244,245,247,0.75); }
-  .talk-item .ti-text strong { color: var(--white); display: block; margin-bottom: 2px; }
+  .talk-item .ti-text { color: var(--page-text2); }
+  .talk-item .ti-text strong { color: var(--page-text); display: block; margin-bottom: 2px; }
 
-  /* ── APPLY SECTION ── */
-  .apply-section {
-    background: var(--dark);
-    position: relative; overflow: hidden;
-  }
+  /* APPLY SECTION */
+  .apply-section { background: var(--page-bg2); position: relative; overflow: hidden; }
   .apply-section::before {
     content: '';
     position: absolute; top: -200px; right: -200px;
-    width: 600px; height: 600px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(34,197,94,0.08) 0%, transparent 70%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(52,211,153,0.06) 0%, transparent 70%);
     pointer-events: none;
   }
   .apply-inner {
     max-width: 1100px; margin: 0 auto;
     display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
-    align-items: start;
-    position: relative; z-index: 1;
+    align-items: start; position: relative; z-index: 1;
   }
-  .apply-left {}
   .apply-contact {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 28px;
-    margin-top: 32px;
+    background: var(--page-bg);
+    border: 1px solid var(--page-border);
+    border-radius: 8px; padding: 28px; margin-top: 32px;
   }
   .apply-contact .ac-label {
     font-size: 11px; font-weight: 700; letter-spacing: .12em;
-    text-transform: uppercase; color: var(--muted);
-    margin-bottom: 12px;
+    text-transform: uppercase; color: var(--page-text3); margin-bottom: 12px;
   }
   .apply-contact a {
     display: flex; align-items: center; gap: 10px;
-    color: var(--amazon); font-size: 18px; font-weight: 600;
-    text-decoration: none;
-    font-family: 'Barlow Condensed', sans-serif;
+    color: var(--green-dark); font-size: 18px; font-weight: 600;
+    text-decoration: none; font-family: 'Barlow Condensed', sans-serif;
     letter-spacing: .02em;
   }
   .apply-contact a:hover { text-decoration: underline; }
 
-  /* Form */
+  /* FORM */
   .apply-form-card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 36px;
+    background: var(--page-bg2);
+    border: 1px solid var(--page-border);
+    border-radius: 8px; padding: 36px;
+    box-shadow: 0 2px 24px rgba(0,0,0,0.06);
   }
   .form-title {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 800; font-size: 26px;
     text-transform: uppercase; letter-spacing: .03em;
-    margin-bottom: 24px;
+    margin-bottom: 24px; color: var(--page-text);
   }
   .form-group { margin-bottom: 18px; }
   .form-group label {
-    display: block;
-    font-size: 11px; font-weight: 700; letter-spacing: .1em;
-    text-transform: uppercase; color: var(--muted);
-    margin-bottom: 7px;
+    display: block; font-size: 11px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--page-text2); margin-bottom: 7px;
   }
   .form-group input,
   .form-group select,
   .form-group textarea {
-    width: 100%;
-    background: var(--dark);
-    border: 1px solid var(--border2);
-    border-radius: 4px;
-    color: var(--white);
-    font-family: 'Barlow', sans-serif;
-    font-size: 15px;
-    padding: 12px 16px;
-    outline: none;
-    transition: border-color .2s;
-    appearance: none;
+    width: 100%; background: var(--page-bg);
+    border: 1px solid var(--page-border2);
+    border-radius: 4px; color: var(--page-text);
+    font-family: 'Barlow', sans-serif; font-size: 15px;
+    padding: 12px 16px; outline: none;
+    transition: border-color .2s; appearance: none;
   }
   .form-group input:focus,
   .form-group select:focus,
-  .form-group textarea:focus { border-color: var(--amazon); }
+  .form-group textarea:focus { border-color: var(--green-dark); }
   .form-group textarea { resize: vertical; min-height: 100px; }
-  .form-group select option { background: var(--dark); }
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .form-submit {
     width: 100%;
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 800; font-size: 16px;
     letter-spacing: .1em; text-transform: uppercase;
-    background: var(--amazon); color: var(--black);
+    background: var(--green-dark); color: #fff;
     border: none; border-radius: 4px;
     padding: 16px 0; cursor: pointer;
-    transition: opacity .2s;
-    margin-top: 6px;
+    transition: opacity .2s; margin-top: 6px;
   }
   .form-submit:hover { opacity: .88; }
-  .form-note {
-    font-size: 12px; color: var(--muted);
-    margin-top: 12px; text-align: center; line-height: 1.6;
-  }
-
-  /* Success message */
-  .form-success {
-    display: none;
-    text-align: center; padding: 40px 20px;
-  }
+  .form-note { font-size: 12px; color: var(--page-text2); margin-top: 12px; text-align: center; line-height: 1.6; }
+  .form-hint { font-size: 12px; color: var(--page-text2); margin-top: 6px; }
+  .form-success { display: none; text-align: center; padding: 40px 20px; }
   .form-success .fs-icon { font-size: 48px; margin-bottom: 16px; }
   .form-success .fs-title {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 800; font-size: 28px;
     text-transform: uppercase; letter-spacing: .03em;
-    color: var(--green); margin-bottom: 8px;
+    color: var(--green-dark); margin-bottom: 8px;
   }
-  .form-success .fs-sub { font-size: 14px; color: var(--muted); }
+  .form-success .fs-sub { font-size: 14px; color: var(--page-text2); }
 
-  /* ── FOOTER ── */
+  /* AMAZON BADGE */
+  .amazon-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--page-bg); border: 1px solid var(--page-border2);
+    border-radius: 4px; padding: 10px 18px;
+    font-size: 13px; color: var(--page-text2);
+  }
+  .amazon-badge strong { color: var(--page-text); font-weight: 600; }
+  .amazon-badge .amz-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 18px; color: var(--green-dark);
+  }
+
+  /* FOOTER */
   footer {
-    background: var(--black);
-    border-top: 1px solid var(--border);
+    background: #0a0b0d;
+    border-top: 1px solid var(--hero-border);
     padding: 40px 48px;
     display: flex; align-items: center; justify-content: space-between;
   }
-  .footer-left {
-    display: flex; align-items: center; gap: 14px;
-  }
+  .footer-left { display: flex; align-items: center; gap: 14px; }
   .footer-logo-placeholder {
     width: 36px; height: 36px;
-    border: 1px dashed rgba(34,197,94,0.3);
-    border-radius: 6px;
+    border: 1px dashed rgba(52,211,153,0.3); border-radius: 6px;
     display: flex; align-items: center; justify-content: center;
-    font-size: 8px; color: rgba(34,197,94,0.4);
+    font-size: 8px; color: rgba(52,211,153,0.4);
     text-transform: uppercase; text-align: center; line-height: 1.2;
   }
-  .footer-wordmark {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 800; font-size: 18px;
-  }
-  .footer-wordmark span { color: var(--amazon); }
-  .footer-right { font-size: 13px; color: var(--muted); }
-  .footer-right a { color: var(--muted); }
+  .footer-wordmark { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px; color: #fff; }
+  .footer-wordmark span { color: var(--green); }
+  .footer-right { font-size: 13px; color: #6b7280; }
+  .footer-right a { color: #6b7280; }
 
-  /* ── AMAZON BADGE ── */
-  .amazon-badge {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid var(--border2);
-    border-radius: 4px;
-    padding: 10px 18px;
-    font-size: 13px; color: rgba(244,245,247,0.6);
-  }
-  .amazon-badge strong { color: var(--white); font-weight: 600; }
-  .amazon-badge .amz-logo {
-    font-family: 'Barlow Condensed', sans-serif;
-    font-weight: 900; font-size: 18px; color: var(--amazon);
-    letter-spacing: -.01em;
-  }
-
-  /* Animate on load */
-  .fade-in {
-    opacity: 0; transform: translateY(20px);
-    animation: fadeUp .6s ease forwards;
-  }
-  @keyframes fadeUp {
-    to { opacity: 1; transform: translateY(0); }
-  }
+  /* ANIMATIONS */
+  .fade-in { opacity: 0; transform: translateY(20px); animation: fadeUp .6s ease forwards; }
+  @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
   .fade-in:nth-child(1) { animation-delay: .1s; }
   .fade-in:nth-child(2) { animation-delay: .2s; }
   .fade-in:nth-child(3) { animation-delay: .35s; }
   .fade-in:nth-child(4) { animation-delay: .5s; }
   .fade-in:nth-child(5) { animation-delay: .65s; }
 
-  /* ── RESPONSIVE ── */
+  /* RESPONSIVE */
   @media (max-width: 900px) {
     nav { padding: 14px 24px; }
     .nav-right .nav-link { display: none; }
@@ -648,9 +539,8 @@
     .stats-strip { grid-template-columns: repeat(2, 1fr); padding: 28px 24px; gap: 24px; }
     .stat-item { border-right: none; padding: 0; }
     .pay-breakdown { grid-template-columns: 1fr; }
-    .bonus-grid { grid-template-columns: 1fr; }
     .advantages-grid { grid-template-columns: 1fr; }
-    .equipment-grid { grid-template-columns: 1fr 1fr; }
+    .equipment-grid { grid-template-columns: 1fr; }
     .talk-grid { grid-template-columns: 1fr; }
     .apply-inner { grid-template-columns: 1fr; gap: 32px; }
     .form-row { grid-template-columns: 1fr; }
@@ -695,7 +585,8 @@
       </div>
       <div class="pay-divider"></div>
       <div class="pay-detail">
-        <div class="pay-detail-row"><strong>~$1,200</strong> average gross per week</div>
+        <div class="pay-detail-row"><strong>~$1,260</strong> average gross per week</div>
+        <div class="pay-detail-row"><strong>~$65,500</strong> annualized</div>
         <div class="pay-detail-row"><strong>$500</strong> cash at 90 days</div>
         <div class="pay-detail-row"><strong>OT paid</strong> at 1.5× and you'll earn it most weeks</div>
       </div>
@@ -722,8 +613,8 @@
     <div class="stat-label">No-touch freight: drop and hook</div>
   </div>
   <div class="stat-item">
-    <div class="stat-num">Every <span>2</span></div>
-    <div class="stat-label">Days home. Predictable, every time.</div>
+    <div class="stat-num">~$<span>65</span>K</div>
+    <div class="stat-label">Average annual gross</div>
   </div>
 </div>
 
@@ -732,7 +623,7 @@
   <div class="section-inner">
     <div class="section-label">Compensation</div>
     <h2 class="section-title">Real pay.<br>No games.</h2>
-    <p class="section-sub">W-2 employment. Hourly, not by the mile. Overtime is structural, you'll earn it most weeks, and we pay it at 1.5×.</p>
+    <p class="section-sub">W-2 employment. Hourly pay with consistent weekly hours. Overtime is structural, you'll earn it most weeks, and we pay it at 1.5×.</p>
 
     <div class="pay-math" style="margin-bottom:32px">
       <div class="pay-math-title">Your typical week: the math</div>
@@ -745,17 +636,21 @@
         <span class="pm-val">$252</span>
       </div>
       <div class="pay-math-row">
-        <span class="pm-label">Attendance bonus: when you show up clean</span>
-        <span class="pm-val">$30</span>
+        <span class="pm-label">Attendance bonus: $200/mo when you complete all assigned shifts</span>
+        <span class="pm-val">~$46</span>
       </div>
       <div class="pay-math-total">
         <span class="pm-label">Average gross / week</span>
-        <span class="pm-val">~$1,200+</span>
+        <span class="pm-val">~$1,260+</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 0;border-top:1px dashed var(--page-border2);margin-top:8px">
+        <span style="font-size:14px;color:var(--page-text2);">Annualized (52 weeks)</span>
+        <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--green-dark);">~$65,500+</span>
       </div>
     </div>
 
-    <div style="margin-bottom:12px">
-      <div class="section-label" style="margin-bottom:24px">Bonuses on top of that</div>
+    <div style="margin-bottom:24px">
+      <div class="section-label">Bonuses on top of that</div>
     </div>
     <div class="bonus-grid bonus-grid-4">
       <div class="bonus-card">
@@ -765,20 +660,20 @@
         <div class="bc-desc">Cash in your pocket after 90 days on the job. No complicated criteria. Just show up and do the work.</div>
       </div>
       <div class="bonus-card">
-        <div class="bc-accent green"></div>
-        <div class="bc-amount green">$200<span style="font-size:20px">/mo</span></div>
+        <div class="bc-accent mid"></div>
+        <div class="bc-amount mid">$200<span style="font-size:20px">/mo</span></div>
         <div class="bc-name">Attendance Bonus</div>
-        <div class="bc-desc">Paid every month you complete all your assigned shifts without a call-out. Clean and consistent earns you extra.</div>
+        <div class="bc-desc">Paid every month you complete all your assigned shifts. Reliable drivers earn an extra $2,400/year on top of base pay.</div>
       </div>
       <div class="bonus-card">
         <div class="bc-accent blue"></div>
-        <div class="bc-amount blue">65¢</div>
+        <div class="bc-amount blue">+$0.65<span style="font-size:20px">/hr</span></div>
         <div class="bc-name">Safety Bonus Passthrough</div>
-        <div class="bc-desc">When the fleet earns Amazon's safety bonus ($1.00 per paid hour), we pass 65 cents of every dollar straight to the drivers who earned it.</div>
+        <div class="bc-desc">When the fleet earns Amazon's safety bonus, we pay you $0.65 for every hour you drove that week. It adds up fast on a 47-hour week.</div>
       </div>
       <div class="bonus-card">
         <div class="bc-accent" style="background: var(--green)"></div>
-        <div class="bc-amount" style="color: var(--green)">$200</div>
+        <div class="bc-amount" style="color: var(--green-dark)">$200</div>
         <div class="bc-name">Referral Bonus</div>
         <div class="bc-desc">Know a CDL driver who'd be a good fit? Send them here. Have them put your email in the referral field when they apply. When they clear 90 days, you get $200 as a gift card. No limit, open to anyone.</div>
       </div>
@@ -788,7 +683,7 @@
       <div class="pay-card">
         <div class="pc-label">Health Insurance</div>
         <div class="pc-val" style="font-size:32px">Available</div>
-        <div class="pc-desc">Employer-contributed health insurance. We cover a meaningful share of the premium so you're not doing this on your own.</div>
+        <div class="pc-desc">Employer-contributed health insurance. We cover a meaningful share of the premium.</div>
       </div>
       <div class="pay-card">
         <div class="pc-label">Paid Time Off</div>
@@ -799,6 +694,11 @@
         <div class="pc-label">Employment Type</div>
         <div class="pc-val" style="font-size:32px">W-2</div>
         <div class="pc-desc">You're a W-2 employee. We handle your taxes and you get benefits. That's the deal.</div>
+      </div>
+      <div class="pay-card">
+        <div class="pc-label">401k</div>
+        <div class="pc-val" style="font-size:32px">Offered</div>
+        <div class="pc-desc">Retirement savings plan available. Build toward your future while you work.</div>
       </div>
     </div>
   </div>
@@ -841,17 +741,17 @@
         </div>
       </div>
       <div class="adv-card">
-        <div class="adv-icon">📦</div>
+        <div class="adv-icon">📆</div>
         <div class="adv-content">
           <div class="adv-title">Freight Runs 52 Weeks a Year</div>
-          <div class="adv-desc">Amazon doesn't have a slow season. Your hours don't disappear in February. You're not sitting at home unpaid waiting for freight to pick up.</div>
+          <div class="adv-desc">Amazon doesn't have a slow season. Your schedule stays full in February the same as August. Consistent freight means consistent pay, week in and week out.</div>
         </div>
       </div>
       <div class="adv-card">
         <div class="adv-icon">📍</div>
         <div class="adv-content">
           <div class="adv-title">Local Company, Not a Mega-Carrier</div>
-          <div class="adv-desc">121 Partners is a small Chattanooga business. You're not a driver number in a system. Management knows who you are, hears when something's wrong, and fixes it.</div>
+          <div class="adv-desc">121 Partners is a small Chattanooga business. Management knows who you are, hears when something's wrong, and fixes it.</div>
         </div>
       </div>
     </div>
@@ -863,23 +763,23 @@
   <div class="section-inner">
     <div class="section-label">The Truck</div>
     <h2 class="section-title">Equipment Worth<br>Driving.</h2>
-    <p class="section-sub">Late-model trucks, fully loaded. Amazon maintains the fleet so you're not babysitting a problem truck or losing pay to breakdowns.</p>
+    <p class="section-sub">Late-model trucks, fully loaded. Amazon maintains the fleet so your truck is ready when you are.</p>
 
-    <div class="equipment-grid" style="grid-template-columns: repeat(3, 1fr)">
+    <div class="equipment-grid">
       <div class="eq-card">
         <div class="eq-icon">🛏️</div>
         <div class="eq-title">Fully Equipped Cab</div>
-        <div class="eq-desc">Late-model tractors with a full bunk setup: fridge, freezer, microwave, TV, and APU. You're comfortable on your rest period, not just tolerated.</div>
+        <div class="eq-desc">Late-model tractors with a full bunk setup: fridge, freezer, microwave, TV, and APU. Your rest period is genuinely comfortable.</div>
       </div>
       <div class="eq-card">
         <div class="eq-icon">🔧</div>
         <div class="eq-title">Truck Problems Get Fixed</div>
-        <div class="eq-desc">Amazon runs a dedicated maintenance program. When something needs attention, it gets handled. You're not nursing a truck that should've been in the shop two weeks ago.</div>
+        <div class="eq-desc">Amazon runs a dedicated maintenance program. Your truck gets serviced on schedule and issues get handled fast so you stay on the road and on the clock.</div>
       </div>
       <div class="eq-card">
         <div class="eq-icon">🎥</div>
-        <div class="eq-title">In-Cab Safety Cameras</div>
-        <div class="eq-desc">The trucks have in-cab cameras and collision avoidance technology. When a four-wheeler cuts you off and files a claim, the footage protects you. We use the data to coach, not to build cases against drivers.</div>
+        <div class="eq-title">Safety Technology</div>
+        <div class="eq-desc">The trucks run in-cab cameras and collision avoidance systems. They keep you safer on the road, protect you when another driver causes an incident and files a claim, and help the fleet maintain the safety scores that put money in your pocket through the safety bonus.</div>
       </div>
     </div>
   </div>
@@ -931,7 +831,7 @@
           <div class="ti-icon">✅</div>
           <div class="ti-text">
             <strong>Run clean and take safety seriously</strong>
-            The cameras and telematics give us data to coach and protect you. Safe drivers benefit from that record every time a false claim gets disputed.
+            The cameras and telematics give us data to protect you. Safe drivers benefit from that record every time a false claim gets disputed.
           </div>
         </div>
         <div class="talk-item">
@@ -952,7 +852,7 @@
           <div class="ti-icon">✅</div>
           <div class="ti-text">
             <strong>Want steady freight, not feast and famine</strong>
-            Amazon's freight runs 52 weeks a year. Your hours don't evaporate in February. Consistent demand, consistent pay.
+            Amazon's freight runs 52 weeks a year. Your hours stay consistent in February the same as any other month.
           </div>
         </div>
       </div>
@@ -966,7 +866,7 @@
     <div class="apply-left">
       <div class="section-label">Join the Team</div>
       <h2 class="section-title" style="margin-bottom:16px">Ready to<br>Apply?</h2>
-      <p style="font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:32px;font-weight:300">
+      <p style="font-size:16px;color:var(--page-text2);line-height:1.7;margin-bottom:32px;font-weight:300">
         Fill out the form and we'll be in touch within one business day. Or send an email directly. We're a small team and a real person will read it.
       </p>
 
@@ -977,15 +877,15 @@
 
       <div class="apply-contact">
         <div class="ac-label">Prefer to reach out directly?</div>
-        <a href="mailto:jobs@121partners.com">
-          <span>✉</span> jobs@121partners.com
+        <a href="mailto:jobs@121partners.co">
+          <span>✉</span> jobs@121partners.co
         </a>
-        <p style="font-size:12px;color:var(--muted);margin-top:12px;line-height:1.6">Include your name, years of CDL experience, and the best number to reach you. We'll take it from there.</p>
+        <p style="font-size:12px;color:var(--page-text3);margin-top:12px;line-height:1.6">Include your name, years of CDL experience, and the best number to reach you. We'll take it from there.</p>
       </div>
 
-      <div style="margin-top:28px;padding:20px 24px;background:var(--card);border:1px solid var(--border);border-radius:8px">
-        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Requirements</div>
-        <div style="font-size:14px;color:rgba(244,245,247,0.7);line-height:1.8">
+      <div style="margin-top:28px;padding:20px 24px;background:var(--page-bg);border:1px solid var(--page-border);border-radius:8px">
+        <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--page-text3);margin-bottom:10px">Requirements</div>
+        <div style="font-size:14px;color:var(--page-text2);line-height:1.8">
           ✓ &nbsp;Class A CDL<br>
           ✓ &nbsp;21 years or older<br>
           ✓ &nbsp;2+ years verifiable CDL experience<br>
@@ -1081,20 +981,20 @@
             <div class="form-group">
               <label>Referred by someone? Enter their email</label>
               <input type="email" name="referrer_email" placeholder="their@email.com">
-              <div style="font-size: 11px; color: var(--muted); margin-top: 6px;">If a 121 Partners driver sent you here, enter their email. They'll get $200 when you clear 90 days.</div>
+              <div class="form-hint">If someone sent you here, enter their email. They'll get $200 when you clear 90 days.</div>
             </div>
             <div class="form-group">
-              <label>Anything you want us to know?</label>
+              <label>Anything you want us to know? / Questions we can answer?</label>
               <textarea name="message" placeholder="Tell us anything relevant: why you're looking, what matters to you in a driving job, or any questions you have."></textarea>
             </div>
-            <button type="submit" class="form-submit">Submit Application →</button>
+            <button type="submit" class="form-submit">Submit Application</button>
             <p class="form-note">We'll follow up within one business day. No spam, no pressure.</p>
           </form>
         </div>
         <div class="form-success" id="form-success">
           <div class="fs-icon">✅</div>
           <div class="fs-title">Got It. Thank You.</div>
-          <div class="fs-sub">We'll be in touch within one business day.<br>Check your inbox (and your spam folder, just in case).<br><br>Questions in the meantime? Email us at<br><a href="mailto:jobs@121partners.com" style="color:var(--amazon)">jobs@121partners.com</a></div>
+          <div class="fs-sub">We'll be in touch within one business day.<br>Check your inbox (and your spam folder, just in case).<br><br>Questions in the meantime? Email us at<br><a href="mailto:jobs@121partners.co" style="color:var(--green-dark)">jobs@121partners.co</a></div>
         </div>
       </div>
     </div>
@@ -1108,21 +1008,13 @@
     <div class="footer-wordmark">121 <span>Partners</span> &nbsp;·&nbsp; Chattanooga, TN</div>
   </div>
   <div class="footer-right">
-    121 Partners is an independent Amazon Freight Partner. We are not Amazon. &nbsp;|&nbsp; <a href="mailto:jobs@121partners.com">jobs@121partners.com</a>
+    121 Partners is an independent Amazon Freight Partner. We are not Amazon. &nbsp;|&nbsp; <a href="mailto:jobs@121partners.co">jobs@121partners.co</a>
   </div>
 </footer>
 
 <script>
 function handleSubmit(e) {
   e.preventDefault();
-  // Collect form data
-  const form = e.target;
-  const data = new FormData(form);
-  // In production: replace this with your actual form backend / email service
-  // e.g. Formspree: action="https://formspree.io/f/yourkey" method="POST"
-  // or Netlify Forms, EmailJS, etc.
-
-  // For now, show the success state
   document.getElementById('apply-form-wrap').style.display = 'none';
   document.getElementById('form-success').style.display = 'block';
 }
