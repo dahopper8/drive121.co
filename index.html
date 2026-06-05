@@ -26,9 +26,9 @@
     --page-text3: #606776;
 
     --green: #34d399;
-    --green-dark: #059669;
-    --green-dim: rgba(52,211,153,0.10);
-    --green-dim2: rgba(5,150,105,0.08);
+    --green-dark: #047857;
+    --green-dim: rgba(52,211,153,0.12);
+    --green-dim2: rgba(4,120,87,0.07);
     --blue: #3b82f6;
     --blue-dim: rgba(59,130,246,0.08);
   }
@@ -54,15 +54,6 @@
     border-bottom: 1px solid var(--hero-border);
   }
   .nav-logo { display: flex; align-items: center; gap: 14px; }
-  .logo-placeholder {
-    width: 44px; height: 44px;
-    border: 2px dashed rgba(52,211,153,0.4);
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 9px; color: rgba(52,211,153,0.5);
-    text-transform: uppercase; letter-spacing: .05em;
-    text-align: center; line-height: 1.3;
-  }
   .nav-wordmark {
     font-family: 'Barlow Condensed', sans-serif;
     font-weight: 800; font-size: 22px;
@@ -506,16 +497,8 @@
     background: #0a0b0d;
     border-top: 1px solid var(--hero-border);
     padding: 40px 48px;
-    display: flex; align-items: center; justify-content: space-between;
   }
   .footer-left { display: flex; align-items: center; gap: 14px; }
-  .footer-logo-placeholder {
-    width: 36px; height: 36px;
-    border: 1px dashed rgba(52,211,153,0.3); border-radius: 6px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 8px; color: rgba(52,211,153,0.4);
-    text-transform: uppercase; text-align: center; line-height: 1.2;
-  }
   .footer-wordmark { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 18px; color: #fff; }
   .footer-wordmark span { color: var(--green); }
   .footer-right { font-size: 13px; color: #6b7280; }
@@ -532,19 +515,38 @@
 
   /* RESPONSIVE */
   @media (max-width: 900px) {
-    nav { padding: 14px 24px; }
+    nav { padding: 14px 20px; }
     .nav-right .nav-link { display: none; }
-    .hero { padding: 120px 24px 60px; }
-    section { padding: 70px 24px; }
-    .stats-strip { grid-template-columns: repeat(2, 1fr); padding: 28px 24px; gap: 24px; }
+    .hero { padding: 120px 20px 60px; }
+    .hero h1 { font-size: clamp(44px, 13vw, 72px); }
+    .hero-sub { font-size: 16px; }
+    .hero-pay { flex-direction: column; gap: 20px; align-items: flex-start; }
+    .pay-divider { display: none; }
+    .pay-big .amount { font-size: 56px; }
+    section { padding: 60px 20px; }
+    .stats-strip { grid-template-columns: repeat(2, 1fr); padding: 24px 20px; gap: 20px; }
     .stat-item { border-right: none; padding: 0; }
+    .stat-num { font-size: 32px; }
     .pay-breakdown { grid-template-columns: 1fr; }
+    .pay-math { padding: 20px; }
     .advantages-grid { grid-template-columns: 1fr; }
+    .adv-card { padding: 24px 20px; }
     .equipment-grid { grid-template-columns: 1fr; }
     .talk-grid { grid-template-columns: 1fr; }
     .apply-inner { grid-template-columns: 1fr; gap: 32px; }
+    .apply-form-card { padding: 24px 20px; }
     .form-row { grid-template-columns: 1fr; }
-    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .hero-ctas { flex-direction: column; }
+    .btn-primary, .btn-ghost { text-align: center; width: 100%; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 20px; }
+    .footer-right { font-size: 12px; }
+    .flex-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+  }
+  @media (max-width: 480px) {
+    .stats-strip { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .bonus-grid-4 { grid-template-columns: 1fr; }
+    .section-title { font-size: 32px; }
+    .nav-cta { padding: 8px 16px; font-size: 13px; }
   }
 </style>
 </head>
@@ -553,7 +555,7 @@
 <!-- NAV -->
 <nav>
   <div class="nav-logo">
-    <div class="logo-placeholder">Logo<br>Here</div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33000 33000" width="40" height="40" style="flex-shrink:0"><path fill="white" d="M16500 1887c2360,0 4588,560 6561,1554l0 15142 0 1088 0 2169 0 2454c262,-131 505,-305 716,-517 515,-514 805,-1209 805,-1937l0 -17515c322,214 636,441 940,679l0 16836c0,980 -388,1908 -1081,2601 -395,395 -866,691 -1380,872l0 1585c945,-229 1790,-715 2456,-1381 942,-942 1526,-2243 1526,-3677l0 -2169 0 -13289c2520,2626 4070,6191 4070,10118 0,8070 -6543,14613 -14613,14613 -2360,0 -4588,-560 -6561,-1554l0 -14218 0 -2012 0 -2169 0 -2454c-262,132 -505,305 -716,517 -515,514 -805,1209 -805,1937l0 17515c-322,-214 -636,-441 -940,-679l0 -16836c0,-980 388,-1908 1081,-2601 395,-395 866,-691 1380,-872l0 -1585c-945,229 -1790,715 -2456,1381 -942,942 -1526,2243 -1526,3677l0 2169 0 13289c-2520,-2626 -4070,-6191 -4070,-10118 0,-8070 6543,-14613 14613,-14613zm5474 21167c-44,5 -89,7 -134,7l-2226 0 -4579 0c195,-1733 1414,-2814 2659,-3916 45,-40 87,-77 331,-295 35,-31 207,-183 373,-330 1883,-1662 3576,-3157 3576,-6296 0,-1730 -701,-3297 -1835,-4431 -1134,-1134 -2701,-1836 -4431,-1836l-2322 0 -2226 0c-45,0 -90,1 -134,2l0 1522c44,-2 89,-3 134,-3l4548 0c1264,0 2461,497 3355,1390 894,894 1390,2092 1390,3356 0,2491 -1331,3628 -3061,5156 -127,112 -254,223 -380,336 -109,97 -217,194 -326,290 -1559,1381 -3114,2682 -3163,4884l-37 1692 8354 0c45,0 90,-1 134,-3l0 -1525zm0 2465c-44,2 -89,3 -134,3l-9293 0 0 -1968c0,-3035 1438,-4390 3527,-6242 107,-94 214,-188 320,-282 127,-114 254,-227 382,-340 1385,-1223 2738,-2469 2738,-4466 0,-1011 -400,-1976 -1115,-2691 -715,-716 -1680,-1115 -2691,-1115l-4548 0c-45,0 -90,1 -134,3l0 1525c44,-5 89,-7 134,-7l2226 0 2322 0c631,0 1202,256 1616,669 413,413 669,985 669,1616 0,1363 -1053,2292 -2223,3326 -86,75 -170,149 -389,345 -30,26 -145,128 -315,279 -2043,1810 -4040,3579 -4040,7380l0 3489 8588 0 2226 0c45,0 90,-1 134,-2l0 -1522z"/></svg>
     <div class="nav-wordmark">121 <span>Partners</span></div>
   </div>
   <div class="nav-right">
@@ -575,9 +577,26 @@
       <div class="line2">CDL Drivers</div>
       <div class="line3">Wanted in CHA</div>
     </h1>
-    <p class="hero-sub fade-in">
-      Regional Amazon freight routes. Home every other night. Guaranteed pay, modern trucks, and a team that actually invests in keeping you.
-    </p>
+    <div class="hero-sub fade-in">
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;align-items:center;gap:12px;font-size:16px;color:rgba(244,245,247,0.8);font-weight:300;">
+          <span style="font-size:18px;width:24px;text-align:center;flex-shrink:0;">📦</span>
+          <span>Consistent routes, primarily <strong style="color:#f4f5f7;font-weight:600;">no-touch</strong> freight</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;font-size:16px;color:rgba(244,245,247,0.8);font-weight:300;">
+          <span style="font-size:18px;width:24px;text-align:center;flex-shrink:0;">💵</span>
+          <span>Hourly <strong style="color:#f4f5f7;font-weight:600;">W-2</strong> pay with <strong style="color:#f4f5f7;font-weight:600;">overtime</strong> most weeks</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;font-size:16px;color:rgba(244,245,247,0.8);font-weight:300;">
+          <span style="font-size:18px;width:24px;text-align:center;flex-shrink:0;">🛡️</span>
+          <span>Health insurance and paid time off</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;font-size:16px;color:rgba(244,245,247,0.8);font-weight:300;">
+          <span style="font-size:18px;width:24px;text-align:center;flex-shrink:0;">🏠</span>
+          <span>Averaging <strong style="color:#f4f5f7;font-weight:600;">5 nights</strong> a week at home</span>
+        </div>
+      </div>
+    </div>
     <div class="hero-pay fade-in">
       <div class="pay-big">
         <div class="amount">$24<span style="font-size:36px">/hr</span></div>
@@ -585,10 +604,10 @@
       </div>
       <div class="pay-divider"></div>
       <div class="pay-detail">
-        <div class="pay-detail-row"><strong>~$1,260</strong> average gross per week</div>
-        <div class="pay-detail-row"><strong>~$65,500</strong> annualized</div>
+        <div class="pay-detail-row"><strong>$1,000 – $1,500+</strong> per week</div>
+        <div class="pay-detail-row"><strong>$52K – $78K+</strong> per year</div>
         <div class="pay-detail-row"><strong>$500</strong> cash at 90 days</div>
-        <div class="pay-detail-row"><strong>OT paid</strong> at 1.5× and you'll earn it most weeks</div>
+        <div class="pay-detail-row"><strong>~5 nights</strong> a week at home. 2 in the cab.</div>
       </div>
     </div>
     <div class="hero-ctas fade-in">
@@ -609,12 +628,12 @@
     <div class="stat-label">Average paid hours per week</div>
   </div>
   <div class="stat-item">
-    <div class="stat-num"><span>100</span>%</div>
-    <div class="stat-label">No-touch freight: drop and hook</div>
+    <div class="stat-num"><span>OT</span></div>
+    <div class="stat-label">Most weeks — paid at 1.5×</div>
   </div>
   <div class="stat-item">
-    <div class="stat-num">~$<span>65</span>K</div>
-    <div class="stat-label">Average annual gross</div>
+    <div class="stat-num"><span>5</span> nights</div>
+    <div class="stat-label">A week in your own bed</div>
   </div>
 </div>
 
@@ -623,16 +642,16 @@
   <div class="section-inner">
     <div class="section-label">Compensation</div>
     <h2 class="section-title">Real pay.<br>No games.</h2>
-    <p class="section-sub">W-2 employment. Hourly pay with consistent weekly hours. Overtime is structural, you'll earn it most weeks, and we pay it at 1.5×.</p>
+    <p class="section-sub">W-2 employment. Hourly pay, and you'll earn overtime most weeks — we pay it at 1.5×.</p>
 
     <div class="pay-math" style="margin-bottom:32px">
       <div class="pay-math-title">Your typical week: the math</div>
       <div class="pay-math-row">
-        <span class="pm-label">Straight time: 40 hrs × $24.00/hr</span>
+        <span class="pm-label">Base pay: 40 hrs × $24.00/hr</span>
         <span class="pm-val">$960</span>
       </div>
       <div class="pay-math-row">
-        <span class="pm-label">Overtime premium: avg 7 hrs × $36.00/hr (1.5×)</span>
+        <span class="pm-label">Overtime: avg 7 hrs × $36.00/hr (1.5×)</span>
         <span class="pm-val">$252</span>
       </div>
       <div class="pay-math-row">
@@ -640,13 +659,14 @@
         <span class="pm-val">~$46</span>
       </div>
       <div class="pay-math-total">
-        <span class="pm-label">Average gross / week</span>
-        <span class="pm-val">~$1,260+</span>
+        <span class="pm-label">Your average gross / week</span>
+        <span class="pm-val">$1,000 – $1,500+</span>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 0;border-top:1px dashed var(--page-border2);margin-top:8px">
-        <span style="font-size:14px;color:var(--page-text2);">Annualized (52 weeks)</span>
-        <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--green-dark);">~$65,500+</span>
+        <span style="font-size:14px;color:var(--page-text2);">Per year (52 weeks)</span>
+        <span style="font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:20px;color:var(--green-dark);">$52,000 – $78,000+</span>
       </div>
+      <div style="font-size:12px;color:var(--page-text3);margin-top:10px;">Each round-trip shift pays 27 hours. You'll typically run 1.5 to 2 shifts per week — averaging around 47 paid hours. Everything over 40 is paid at 1.5×.</div>
     </div>
 
     <div style="margin-bottom:24px">
@@ -663,13 +683,13 @@
         <div class="bc-accent mid"></div>
         <div class="bc-amount mid">$200<span style="font-size:20px">/mo</span></div>
         <div class="bc-name">Attendance Bonus</div>
-        <div class="bc-desc">Paid every month you complete all your assigned shifts. Reliable drivers earn an extra $2,400/year on top of base pay.</div>
+        <div class="bc-desc">Paid every month you complete all your assigned shifts. Show up consistently and you earn an extra $2,400 a year on top of base pay.</div>
       </div>
       <div class="bonus-card">
         <div class="bc-accent blue"></div>
-        <div class="bc-amount blue">+$0.65<span style="font-size:20px">/hr</span></div>
-        <div class="bc-name">Safety Bonus Passthrough</div>
-        <div class="bc-desc">When the fleet earns Amazon's safety bonus, we pay you $0.65 for every hour you drove that week. It adds up fast on a 47-hour week.</div>
+        <div class="bc-amount blue">+$0.65<span style="font-size:16px">/hr+</span></div>
+        <div class="bc-name">Performance Tier Bonuses</div>
+        <div class="bc-desc">When the fleet hits Amazon's safety and performance targets, we pass bonuses through to you per hour driven. Safety performance starts at $0.65/hr — higher performance tiers earn more on top of that. Earned as a team, paid to you individually.</div>
       </div>
       <div class="bonus-card">
         <div class="bc-accent" style="background: var(--green)"></div>
@@ -681,24 +701,19 @@
 
     <div class="pay-breakdown" style="margin-top:0">
       <div class="pay-card">
-        <div class="pc-label">Health Insurance</div>
-        <div class="pc-val" style="font-size:32px">Available</div>
-        <div class="pc-desc">Employer-contributed health insurance. We cover a meaningful share of the premium.</div>
+        <div class="pc-label">Benefits</div>
+        <div class="pc-val" style="font-size:28px">Health<br>Insurance</div>
+        <div class="pc-desc">We contribute to your premium so you're not carrying it alone.</div>
       </div>
       <div class="pay-card">
-        <div class="pc-label">Paid Time Off</div>
-        <div class="pc-val" style="font-size:32px">Earned</div>
-        <div class="pc-desc">PTO accrues as you work, about 10 paid days per year at full hours. It's yours. Use it.</div>
+        <div class="pc-label">Benefits</div>
+        <div class="pc-val" style="font-size:28px">Paid Time<br>Off</div>
+        <div class="pc-desc">Paid time off builds up as you work — about 12 paid days per year based on typical hours. It's yours. Use it.</div>
       </div>
       <div class="pay-card highlight">
         <div class="pc-label">Employment Type</div>
         <div class="pc-val" style="font-size:32px">W-2</div>
         <div class="pc-desc">You're a W-2 employee. We handle your taxes and you get benefits. That's the deal.</div>
-      </div>
-      <div class="pay-card">
-        <div class="pc-label">401k</div>
-        <div class="pc-val" style="font-size:32px">Offered</div>
-        <div class="pc-desc">Retirement savings plan available. Build toward your future while you work.</div>
       </div>
     </div>
   </div>
@@ -709,35 +724,35 @@
   <div class="section-inner">
     <div class="section-label">The Job</div>
     <h2 class="section-title">What This Job<br>Actually Looks Like</h2>
-    <p class="section-sub">Round-trip Amazon freight routes. 36-hour shifts. Home every other night, on a schedule you can count on.</p>
+    <p class="section-sub">Round-trip Amazon freight routes. Averaging 5 nights a week in your own bed, 2 in the cab. On a schedule you can count on.</p>
 
     <div class="advantages-grid" style="margin-bottom:32px">
       <div class="adv-card">
         <div class="adv-icon">🏠</div>
         <div class="adv-content">
-          <div class="adv-title">Home Every Other Night</div>
-          <div class="adv-desc">These are round-trip regional routes: 13 hours out, 10 hours rest at an Amazon facility, 13 hours back. Two nights in the truck per 8-day cycle. The other six nights you're home. That's a different life than OTR and most drivers feel the difference immediately.</div>
+          <div class="adv-title">Averaging 5 Nights Home. 2 in the Cab.</div>
+          <div class="adv-desc">Each shift is a round trip: a 13-hour leg out, a 10-hour rest in the sleeper at an Amazon facility, then a 13-hour leg back. The rest period is unpaid — it's your time. You'll typically run 1.5 to 2 shifts per week, which means about 2 nights in the cab and 5 nights in your own bed on average, on a consistent schedule you can plan your life around.</div>
         </div>
       </div>
       <div class="adv-card">
         <div class="adv-icon">📦</div>
         <div class="adv-content">
-          <div class="adv-title">Drop and Hook. No Touch.</div>
-          <div class="adv-desc">You show up, drop the trailer, hook the next one, and go. No unloading, no counting cases, no waiting around a dock. Your hours on the clock are driving hours.</div>
+          <div class="adv-title">Primarily Drop and Hook</div>
+          <div class="adv-desc">The vast majority of Amazon freight is drop and hook — you drop the trailer, hook the next one, and go. No scanners, no tarps, no straps, no HAZMAT, no doubles or triples. Confirm specifics for your assigned routes before your start date.</div>
         </div>
       </div>
       <div class="adv-card">
         <div class="adv-icon">📅</div>
         <div class="adv-content">
           <div class="adv-title">You Know Your Schedule</div>
-          <div class="adv-desc">Three to four shifts per week on a consistent cycle, typically 3 one week and 4 the next. Your schedule is set ahead of time. You can make plans, keep commitments, and actually have a life outside the cab.</div>
+          <div class="adv-desc">Two shifts per week, each paying 27 hours — the 10-hour rest in the middle is your time, unpaid. Your schedule for the week is locked by Wednesday. No finding out Sunday night whether you're working Monday. You know your week ahead of time and can plan around it.</div>
         </div>
       </div>
       <div class="adv-card">
         <div class="adv-icon">💵</div>
         <div class="adv-content">
           <div class="adv-title">Nothing Comes Out of Your Pocket on the Road</div>
-          <div class="adv-desc">Fuel is covered by Amazon's fuel card. You never pay for diesel out of pocket. Parking is handled too. What you earn, you keep.</div>
+          <div class="adv-desc">Fuel and tolls are covered — you never pay out of pocket on the road. Parking is handled. We provide a company device for every driver so work stays off your personal phone. What you earn, you keep.</div>
         </div>
       </div>
       <div class="adv-card">
@@ -750,8 +765,8 @@
       <div class="adv-card">
         <div class="adv-icon">📍</div>
         <div class="adv-content">
-          <div class="adv-title">Local Company, Not a Mega-Carrier</div>
-          <div class="adv-desc">121 Partners is a small Chattanooga business. Management knows who you are, hears when something's wrong, and fixes it.</div>
+          <div class="adv-title">A Local Owner Invested in Your Success</div>
+          <div class="adv-desc">121 Partners is a small Chattanooga business. The bonuses, milestones, and pay structure are built to reward you for showing up consistently, running safe, and performing. That's not an accident — it's how this business is designed to work.</div>
         </div>
       </div>
     </div>
@@ -763,13 +778,13 @@
   <div class="section-inner">
     <div class="section-label">The Truck</div>
     <h2 class="section-title">Equipment Worth<br>Driving.</h2>
-    <p class="section-sub">Late-model trucks, fully loaded. Amazon maintains the fleet so your truck is ready when you are.</p>
+    <p class="section-sub">Amazon-branded trucks, fully maintained. The fleet is serviced on schedule so your truck is ready when you are.</p>
 
     <div class="equipment-grid">
       <div class="eq-card">
         <div class="eq-icon">🛏️</div>
         <div class="eq-title">Fully Equipped Cab</div>
-        <div class="eq-desc">Late-model tractors with a full bunk setup: fridge, freezer, microwave, TV, and APU. Your rest period is genuinely comfortable.</div>
+        <div class="eq-desc">Amazon-branded tractors with a full sleeper cab setup. Your 10-hour rest is in a real bunk, not a seat. Trucks vary by manufacturer but are maintained to Amazon's standards and serviced on a regular schedule.</div>
       </div>
       <div class="eq-card">
         <div class="eq-icon">🔧</div>
@@ -778,8 +793,8 @@
       </div>
       <div class="eq-card">
         <div class="eq-icon">🎥</div>
-        <div class="eq-title">Safety Technology</div>
-        <div class="eq-desc">The trucks run in-cab cameras and collision avoidance systems. They keep you safer on the road, protect you when another driver causes an incident and files a claim, and help the fleet maintain the safety scores that put money in your pocket through the safety bonus.</div>
+        <div class="eq-title">Netradyne AI Safety System</div>
+        <div class="eq-desc">Every truck runs Netradyne, an AI system that gives you real-time audio alerts for following distance, lane discipline, fatigue, and distraction. It helps you drive cleaner on every run, protects you when another driver causes an incident, and feeds the performance scores that determine your bonus earnings.</div>
       </div>
     </div>
   </div>
@@ -790,7 +805,7 @@
   <div class="section-inner">
     <div class="section-label">Straight Talk</div>
     <h2 class="section-title">This Job Isn't<br>For Everyone.</h2>
-    <p class="section-sub">We'd rather be upfront about what this job requires so the right drivers apply and the wrong ones don't waste anyone's time.</p>
+    <p class="section-sub">We'd rather be upfront about what this job requires so you know if it's right for you before you apply.</p>
 
     <div class="talk-grid">
       <div class="talk-card">
@@ -798,29 +813,43 @@
         <div class="talk-item">
           <div class="ti-icon">🎥</div>
           <div class="ti-text">
-            <strong>Don't want cameras in the cab</strong>
-            Amazon's trucks come with in-cab safety cameras. That's a firm requirement. If that's a hard stop for you, this isn't the right seat.
+            <strong>Prefer driving without active safety monitoring</strong>
+            Every truck runs an AI safety system that tracks driving behaviors and gives real-time feedback throughout every shift. If that's a dealbreaker, this isn't the right seat.
+          </div>
+        </div>
+        <div class="talk-item">
+          <div class="ti-icon">📱</div>
+          <div class="ti-text">
+            <strong>Don't want your location tracked during shifts</strong>
+            We provide a company device for every driver. That device tracks your location throughout every shift and you use it to manage each run. It's required on every trip, and it stays with the truck when you're off the clock.
+          </div>
+        </div>
+        <div class="talk-item">
+          <div class="ti-icon">⏱️</div>
+          <div class="ti-text">
+            <strong>Cut corners on hours of service</strong>
+            HOS compliance is tracked and reported on every run. Amazon's standards here are strict and violations have real consequences — for you and for the operation. We need drivers who run legal every single time.
           </div>
         </div>
         <div class="talk-item">
           <div class="ti-icon">📍</div>
           <div class="ti-text">
             <strong>Want to choose your own routes</strong>
-            Amazon assigns the loads. You don't pick the lane or the destination. Your job is to run the route safely and on time, every time.
+            Amazon assigns the loads and sets the schedule. That's how the program works and it's not something we control. Your job is to run the route safely and on time, every time.
+          </div>
+        </div>
+        <div class="talk-item">
+          <div class="ti-icon">🗓️</div>
+          <div class="ti-text">
+            <strong>Need guaranteed holidays off</strong>
+            Amazon freight runs year-round and demand is highest from mid-November through Christmas. That's when we need our most reliable drivers available. If the holiday season is non-negotiable time off for you, this isn't the right fit.
           </div>
         </div>
         <div class="talk-item">
           <div class="ti-icon">🚫</div>
           <div class="ti-text">
             <strong>Have a complicated driving history</strong>
-            Amazon's background and MVR standards are strict. We can't override them. Come with a clean record or don't come.
-          </div>
-        </div>
-        <div class="talk-item">
-          <div class="ti-icon">🌅</div>
-          <div class="ti-text">
-            <strong>Need to be home every single night</strong>
-            You'll sleep in the truck two nights per 8-day cycle. If being away from home even two nights a week is off the table, look for a day cab position.
+            A clean record is required — Amazon's background and driving standards are strict and we can't make exceptions to them.
           </div>
         </div>
       </div>
@@ -830,29 +859,36 @@
         <div class="talk-item">
           <div class="ti-icon">✅</div>
           <div class="ti-text">
-            <strong>Run clean and take safety seriously</strong>
-            The cameras and telematics give us data to protect you. Safe drivers benefit from that record every time a false claim gets disputed.
+            <strong>Drive clean, punctual, and efficiently</strong>
+            Netradyne tracks the behaviors that matter: following distance, lane discipline, fatigue, and distraction. When you run tight and professional every shift, you earn more through safety bonuses and build the kind of record that protects you when something goes wrong on the road.
+          </div>
+        </div>
+        <div class="talk-item">
+          <div class="ti-icon">✅</div>
+          <div class="ti-text">
+            <strong>Want your driving to earn you more money</strong>
+            Safe driving and reliable performance unlock real additional income through Amazon's safety and fleet performance bonuses. The better the fleet performs, the more every driver earns per hour. That's the 1:1 partnership.
           </div>
         </div>
         <div class="talk-item">
           <div class="ti-icon">✅</div>
           <div class="ti-text">
             <strong>Want a predictable life outside the truck</strong>
-            Three or four shifts a week, home every other night, consistent schedule. If you're burned out from OTR and want your life back, this job was built for you.
+            Two shifts a week, averaging 5 nights at home and 2 in the cab, on a consistent schedule. If you're burned out from OTR and want your life back, this job was built for you.
           </div>
         </div>
         <div class="talk-item">
           <div class="ti-icon">✅</div>
           <div class="ti-text">
-            <strong>Want to work for a company that invests in drivers</strong>
-            We're a small business. We see every driver. Bonuses, milestones, and a safety culture built into daily operations.
+            <strong>Want to be rewarded for how you drive, not just that you drive</strong>
+            Your pay here is built around behaviors that matter: showing up, running safe, and performing consistently. The bonuses aren't random — they're tied directly to what you do every week.
           </div>
         </div>
         <div class="talk-item">
           <div class="ti-icon">✅</div>
           <div class="ti-text">
-            <strong>Want steady freight, not feast and famine</strong>
-            Amazon's freight runs 52 weeks a year. Your hours stay consistent in February the same as any other month.
+            <strong>Want freight that runs all year</strong>
+            Amazon doesn't have a slow season. Your schedule stays consistent in February the same as August. Consistent freight means consistent pay, and the holiday season brings more opportunity on top of that.
           </div>
         </div>
       </div>
@@ -872,7 +908,7 @@
 
       <div class="amazon-badge" style="margin-bottom:24px">
         <div class="amz-logo">amazon</div>
-        <div>Official <strong>Amazon Freight Partner</strong> | Chattanooga, TN</div>
+        <div>Authorized <strong>Amazon Freight Partner</strong> | Chattanooga, TN<br><span style="font-size:11px;color:var(--page-text3);">You will be employed by 121 Partners, not Amazon.</span></div>
       </div>
 
       <div class="apply-contact">
@@ -886,12 +922,14 @@
       <div style="margin-top:28px;padding:20px 24px;background:var(--page-bg);border:1px solid var(--page-border);border-radius:8px">
         <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--page-text3);margin-bottom:10px">Requirements</div>
         <div style="font-size:14px;color:var(--page-text2);line-height:1.8">
-          ✓ &nbsp;Class A CDL<br>
+          ✓ &nbsp;Class A CDL, valid<br>
           ✓ &nbsp;21 years or older<br>
-          ✓ &nbsp;2+ years verifiable CDL experience<br>
-          ✓ &nbsp;Clean driving record / MVR<br>
-          ✓ &nbsp;Must pass Amazon background check<br>
-          ✓ &nbsp;Must pass DOT physical & drug screen
+          ✓ &nbsp;Clean driving record<br>
+          ✓ &nbsp;No current CDL suspension or revocation<br>
+          ✓ &nbsp;Current DOT medical certificate<br>
+          ✓ &nbsp;Must pass background check and drug screen<br>
+          ✓ &nbsp;Must be able to read, speak, and write English<br>
+          ✓ &nbsp;Comfortable using a smartphone on the job
         </div>
       </div>
     </div>
@@ -918,6 +956,15 @@
             <div class="form-group">
               <label>Email Address</label>
               <input type="email" name="email" placeholder="john@email.com">
+            </div>
+            <div class="form-group">
+              <label>What type of work are you looking for? *</label>
+              <select name="work_type" required>
+                <option value="" disabled selected>Select one</option>
+                <option value="fulltime">Full-time — consistent weekly schedule</option>
+                <option value="flex">Flex / coverage — occasional shifts, not full-time</option>
+                <option value="either">Either — open to both</option>
+              </select>
             </div>
             <div class="form-group">
               <label>Years of CDL Driving Experience *</label>
@@ -1001,14 +1048,97 @@
   </div>
 </section>
 
+<!-- FLEX SECTION -->
+<section style="background: var(--page-bg); border-top: 1px solid var(--page-border); padding: 64px 48px;">
+  <div style="max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;">
+    <div>
+      <div class="section-label" style="margin-bottom: 16px;">Flex & Coverage</div>
+      <h2 class="section-title" style="margin-bottom: 16px;">Not Looking<br>for Full-Time?</h2>
+      <p style="font-size: 16px; color: var(--page-text2); line-height: 1.75; font-weight: 400;">
+        We occasionally have flex and coverage shifts available for qualified CDL-A drivers who want to work without a fixed weekly commitment. If you're currently employed elsewhere, retired, or just want to pick up shifts on your own terms, we'd still like to hear from you.
+      </p>
+      <p style="font-size: 16px; color: var(--page-text2); line-height: 1.75; font-weight: 400; margin-top: 12px;">
+        Same routes, same equipment, same pay rate. Just fewer guaranteed hours. You'll be the first call when we need coverage.
+      </p>
+    </div>
+    <div style="background: var(--page-bg2); border: 1px solid var(--page-border); border-radius: 8px; padding: 36px; box-shadow: 0 2px 12px rgba(0,0,0,0.05);">
+      <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase; letter-spacing: .03em; color: var(--page-text); margin-bottom: 20px;">Express Interest</div>
+      <form id="flex-form" onsubmit="handleFlexSubmit(event)">
+        <div id="flex-form-fields">
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" name="flex_name" required placeholder="John Smith">
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" name="flex_phone" required placeholder="(423) 555-0100">
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" name="flex_email" placeholder="john@email.com">
+          </div>
+          <div class="form-group">
+            <label>Valid Class A CDL? *</label>
+            <select name="flex_cdl" required>
+              <option value="" disabled selected>Select one</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Anything we should know?</label>
+            <textarea name="flex_message" placeholder="Current situation, availability, any questions." style="min-height: 80px;"></textarea>
+          </div>
+          <button type="submit" class="form-submit" style="background: var(--page-text);">Send</button>
+          <p class="form-note">We'll reach out when coverage opportunities come up.</p>
+        </div>
+        <div id="flex-success" style="display:none; text-align:center; padding: 32px 0;">
+          <div style="font-size: 36px; margin-bottom: 12px;">✅</div>
+          <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase; color: var(--green-dark); margin-bottom: 8px;">Got It. We'll Be in Touch.</div>
+          <div style="font-size: 13px; color: var(--page-text2);">We'll reach out when coverage shifts open up.</div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
-  <div class="footer-left">
-    <div class="footer-logo-placeholder">Logo</div>
-    <div class="footer-wordmark">121 <span>Partners</span> &nbsp;·&nbsp; Chattanooga, TN</div>
-  </div>
-  <div class="footer-right">
-    121 Partners is an independent Amazon Freight Partner. We are not Amazon. &nbsp;|&nbsp; <a href="mailto:jobs@121partners.co">jobs@121partners.co</a>
+  <div style="max-width:1100px;margin:0 auto;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:16px;">
+      <div class="footer-left">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33000 33000" width="32" height="32" style="flex-shrink:0;opacity:0.85"><path fill="white" d="M16500 1887c2360,0 4588,560 6561,1554l0 15142 0 1088 0 2169 0 2454c262,-131 505,-305 716,-517 515,-514 805,-1209 805,-1937l0 -17515c322,214 636,441 940,679l0 16836c0,980 -388,1908 -1081,2601 -395,395 -866,691 -1380,872l0 1585c945,-229 1790,-715 2456,-1381 942,-942 1526,-2243 1526,-3677l0 -2169 0 -13289c2520,2626 4070,6191 4070,10118 0,8070 -6543,14613 -14613,14613 -2360,0 -4588,-560 -6561,-1554l0 -14218 0 -2012 0 -2169 0 -2454c-262,132 -505,305 -716,517 -515,514 -805,1209 -805,1937l0 17515c-322,-214 -636,-441 -940,-679l0 -16836c0,-980 388,-1908 1081,-2601 395,-395 866,-691 1380,-872l0 -1585c-945,229 -1790,715 -2456,1381 -942,942 -1526,2243 -1526,3677l0 2169 0 13289c-2520,-2626 -4070,-6191 -4070,-10118 0,-8070 6543,-14613 14613,-14613zm5474 21167c-44,5 -89,7 -134,7l-2226 0 -4579 0c195,-1733 1414,-2814 2659,-3916 45,-40 87,-77 331,-295 35,-31 207,-183 373,-330 1883,-1662 3576,-3157 3576,-6296 0,-1730 -701,-3297 -1835,-4431 -1134,-1134 -2701,-1836 -4431,-1836l-2322 0 -2226 0c-45,0 -90,1 -134,2l0 1522c44,-2 89,-3 134,-3l4548 0c1264,0 2461,497 3355,1390 894,894 1390,2092 1390,3356 0,2491 -1331,3628 -3061,5156 -127,112 -254,223 -380,336 -109,97 -217,194 -326,290 -1559,1381 -3114,2682 -3163,4884l-37 1692 8354 0c45,0 90,-1 134,-3l0 -1525zm0 2465c-44,2 -89,3 -134,3l-9293 0 0 -1968c0,-3035 1438,-4390 3527,-6242 107,-94 214,-188 320,-282 127,-114 254,-227 382,-340 1385,-1223 2738,-2469 2738,-4466 0,-1011 -400,-1976 -1115,-2691 -715,-716 -1680,-1115 -2691,-1115l-4548 0c-45,0 -90,1 -134,3l0 1525c44,-5 89,-7 134,-7l2226 0 2322 0c631,0 1202,256 1616,669 413,413 669,985 669,1616 0,1363 -1053,2292 -2223,3326 -86,75 -170,149 -389,345 -30,26 -145,128 -315,279 -2043,1810 -4040,3579 -4040,7380l0 3489 8588 0 2226 0c45,0 90,-1 134,-2l0 -1522z"/></svg>
+        <div class="footer-wordmark">121 <span>Partners</span> &nbsp;·&nbsp; Chattanooga, TN</div>
+      </div>
+      <div class="footer-right">
+        121 Partners is an independent Amazon Freight Partner. You will be employed by 121 Partners, not Amazon. &nbsp;|&nbsp; <a href="mailto:jobs@121partners.co">jobs@121partners.co</a>
+      </div>
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.07);padding-top:20px;display:flex;flex-direction:column;gap:7px;">
+      <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:6px;">Disclosures & Notes</div>
+
+      <p style="font-size:11px;color:rgba(255,255,255,0.3);line-height:1.6;"><strong style="color:rgba(255,255,255,0.45);">Employment relationship</strong> — 121 Partners is an independent business and your employer. Amazon is not your employer and is not responsible for employment decisions, compensation, benefits, or working conditions. 121 Partners operates as an authorized Amazon Freight Partner under a separate program agreement with Amazon.</p>
+
+      <p style="font-size:11px;color:rgba(255,255,255,0.3);line-height:1.6;"><strong style="color:rgba(255,255,255,0.45);">Program continuity</strong> — Continued employment is subject to 121 Partners maintaining its Amazon Freight Partner agreement in good standing. Route assignments, load availability, schedules, and equipment are determined by Amazon's network requirements and may change.</p>
+
+      <p style="font-size:11px;color:rgba(255,255,255,0.3);line-height:1.6;"><strong style="color:rgba(255,255,255,0.45);">Earnings estimates</strong> — $1,000–$1,500+/week and $52,000–$78,000+/year are ranges based on typical hours and route length. Actual earnings will vary based on shifts assigned and routes operated.</p>
+
+      <p style="font-size:11px;color:rgba(255,255,255,0.3);line-height:1.6;"><strong style="color:rgba(255,255,255,0.45);">90-day milestone bonus</strong> — Contingent on remaining actively employed in good standing through 90 days of continuous service.</p>
+
+      <p style="font-size:11px;color:rgba(255,255,255,0.3);line-height:1.6;"><strong style="color:rgba(255,255,255,0.45);">Attendance bonus</strong> — $200/month paid when all assigned shifts are completed for that calendar month per 121 Partners' attendance policy as defined at hire.</p>
+
+      <p style="font-size:11px;color:rgba(255,255,255,0.3);line-height:1.6;"><strong style="color:rgba(255,255,255,0.45);">Performance tier bonuses</strong> — Contingent on fleet-level safety and performance scores as determined by Amazon. Amounts vary by tier and are not guaranteed. Details confirmed before your start date.</p>
+
+      <p style="font-size:11px;color:rgba(255,255,255,0.3);line-height:1.6;"><strong style="color:rgba(255,255,255,0.45);">Referral bonus</strong> — $200 paid as a gift card to the email address provided at application when the referred driver completes 90 days of active employment in good standing. One referral bonus per hired driver. Open to anyone.</p>
+
+      <p style="font-size:11px;color:rgba(255,255,255,0.3);line-height:1.6;"><strong style="color:rgba(255,255,255,0.45);">Paid time off</strong> — Accrues at 4% of hours worked. ~12 days estimated at typical weekly hours. Actual days may vary.</p>
+
+      <p style="font-size:11px;color:rgba(255,255,255,0.3);line-height:1.6;"><strong style="color:rgba(255,255,255,0.45);">Health insurance</strong> — Enrollment subject to eligibility requirements, plan availability, and applicable waiting periods. Employee contribution required.</p>
+
+      <p style="font-size:11px;color:rgba(255,255,255,0.3);line-height:1.6;"><strong style="color:rgba(255,255,255,0.45);">Schedule & routes</strong> — Shift timing, route length, and weekly hours subject to Amazon's network requirements and may vary.</p>
+
+      <p style="font-size:11px;color:rgba(255,255,255,0.3);line-height:1.6;"><strong style="color:rgba(255,255,255,0.45);">Employment offers</strong> — All offers contingent on successful completion of background check, MVR review, DOT physical, and pre-employment drug screen. 121 Partners is an Equal Opportunity Employer. All qualified applicants considered regardless of age, race, color, religion, sex, national origin, disability, or genetic information.</p>
+    </div>
   </div>
 </footer>
 
@@ -1017,6 +1147,11 @@ function handleSubmit(e) {
   e.preventDefault();
   document.getElementById('apply-form-wrap').style.display = 'none';
   document.getElementById('form-success').style.display = 'block';
+}
+function handleFlexSubmit(e) {
+  e.preventDefault();
+  document.getElementById('flex-form-fields').style.display = 'none';
+  document.getElementById('flex-success').style.display = 'block';
 }
 </script>
 
